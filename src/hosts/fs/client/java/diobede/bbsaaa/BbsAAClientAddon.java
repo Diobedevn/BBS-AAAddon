@@ -2,6 +2,7 @@ package diobede.bbsaaa;
 
 import mchorse.bbs_mod.api.Subscribe;
 import mchorse.bbs_mod.api.client.editor.TrackCategory;
+import mchorse.bbs_mod.api.client.events.RegisterFormSectionsEvent;
 import mchorse.bbs_mod.api.client.events.RegisterTrackCategoriesEvent;
 import mchorse.bbs_mod.api.client.events.RegisterTrackStylesEvent;
 import mchorse.bbs_mod.l10n.L10n;
@@ -11,12 +12,20 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 
 import java.util.List;
 
+import diobede.bbsaaa.forms.AAAParticleSection;
+
 public class BbsAAClientAddon extends ParticleClientRegistration
 {
     public BbsAAClientAddon()
     {
         this.initializeClient();
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> this.shutdownClient());
+    }
+
+    @Subscribe
+    public void sections(RegisterFormSectionsEvent event)
+    {
+        event.register(AAAParticleSection::new);
     }
 
     @Subscribe

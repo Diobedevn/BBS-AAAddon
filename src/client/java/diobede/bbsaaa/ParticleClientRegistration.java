@@ -4,7 +4,6 @@ import mchorse.bbs_mod.api.BBSAddonMod;
 import mchorse.bbs_mod.api.Subscribe;
 import mchorse.bbs_mod.api.client.events.RegisterFormEditorsEvent;
 import mchorse.bbs_mod.api.client.events.RegisterFormRenderersEvent;
-import mchorse.bbs_mod.api.client.events.RegisterFormSectionsEvent;
 import mchorse.bbs_mod.api.client.events.RegisterL10nEvent;
 import mchorse.bbs_mod.l10n.L10n;
 import mchorse.bbs_mod.resources.Link;
@@ -12,7 +11,6 @@ import mchorse.bbs_mod.resources.Link;
 import java.util.List;
 
 import diobede.bbsaaa.forms.AAAParticleForm;
-import diobede.bbsaaa.forms.AAAParticleSection;
 import diobede.bbsaaa.forms.renderers.AAAParticleFormRenderer;
 import diobede.bbsaaa.ui.forms.editors.forms.UIAAAParticleForm;
 
@@ -44,12 +42,6 @@ public abstract class ParticleClientRegistration implements BBSAddonMod
             Link.create(BBSAAaddon.MOD_ID + ":strings/" + L10n.DEFAULT_LANGUAGE + ".json"),
             Link.create(BBSAAaddon.MOD_ID + ":strings/" + lang + ".json")
         ));
-    }
-
-    @Subscribe
-    public void sections(RegisterFormSectionsEvent event)
-    {
-        event.register(AAAParticleSection::new);
     }
 
     @Subscribe

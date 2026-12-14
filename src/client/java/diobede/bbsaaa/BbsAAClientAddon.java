@@ -1,6 +1,10 @@
 package diobede.bbsaaa;
 
+import mchorse.bbs_mod.BBSMod;
 import mchorse.bbs_mod.api.AddonContext;
+import mchorse.bbs_mod.api.Subscribe;
+import mchorse.bbs_mod.api.client.events.RegisterFormSectionsEvent;
+import mchorse.bbs_mod.resources.Link;
 
 public class BbsAAClientAddon extends ParticleClientRegistration
 {
@@ -23,6 +27,12 @@ public class BbsAAClientAddon extends ParticleClientRegistration
     public void shutdown(AddonContext context)
     {
         this.shutdownClient();
+    }
+
+    @Subscribe
+    public void sections(RegisterFormSectionsEvent event)
+    {
+        event.registerExtraForm(() -> BBSMod.getForms().create(Link.bbs("aaa_particle")));
     }
 
 }
