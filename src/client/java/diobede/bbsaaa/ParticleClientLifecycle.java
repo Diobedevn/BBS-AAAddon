@@ -14,7 +14,8 @@ public final class ParticleClientLifecycle
     {
         FilmPlaybackTracker.initialize();
         ClientTickEvents.END_CLIENT_TICK.register(client -> this.tickCleanup());
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> this.cleanup());
+        /* DISCONNECT fires on the Netty IO thread; closing Effekseer definitions requires the OpenGL render thread. */
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(this::cleanup));
     }
 
     public void shutdown()
