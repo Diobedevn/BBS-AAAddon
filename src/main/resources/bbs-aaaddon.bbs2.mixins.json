@@ -3,11 +3,7 @@
     "package": "diobede.bbsaaa.bbs2.compat.mixin",
     "plugin": "diobede.bbsaaa.compat.host.Bbs2MixinPlugin",
     "compatibilityLevel": "JAVA_${java_version}",
-    "client": [
-        "BbsClientMixin",
-        "FormCategoriesMixin",
-        "FilmShutdownMixin"
-    ],
+    "client": [],
     "injectors": {
         "defaultRequire": 1
     }

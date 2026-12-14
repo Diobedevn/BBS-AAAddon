@@ -30,10 +30,24 @@ repositories {
     maven { url = 'https://maven.architectury.dev/' }
     maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
 }
+def runHost = providers.gradleProperty('host').orElse(providers.gradleProperty('smokeHost')).getOrElse('cml')
+if (!(runHost in ['cml', 'fs', 'bbs2'])) throw new GradleException("Unsupported host '${runHost}'. Expected one of: cml, fs, bbs2.")
+def usePackagedRun = providers.gradleProperty('distributionSmoke').isPresent() || (compatHost == null && runHost != 'cml')
+def runHostJar = bbsHostJar
+if (usePackagedRun && runHost != 'cml') {
+    def runHostSpec = new groovy.json.JsonSlurper().parse(file("gradle/${runHost}-hosts.json")).targets[minecraft_version]
+    if (runHostSpec == null) throw new GradleException("Host '${runHost}' is not supported on Minecraft ${minecraft_version}.")
+    def prepRunHost = providers.exec {
+        commandLine 'python', file('tools/prepare_host_compat.py').absolutePath, '--mc', minecraft_version, '--host', runHost
+        workingDir projectDir
+    }
+    prepRunHost.result.get().assertNormalExitValue()
+    runHostJar = file("build/${runHost}-compat/${minecraft_version}/${runHostSpec.filename}")
+}
 loom {
     splitEnvironmentSourceSets()
     mods {
-        if (!providers.gradleProperty('distributionSmoke').isPresent()) {
+        if (!usePackagedRun) {
             'bbs-aaaddon' { sourceSet sourceSets.main; sourceSet sourceSets.client }
         }
     }
@@ -58,11 +72,9 @@ dependencies {
     def scope = official ? 'implementation' : 'modImplementation'
     add(scope, "net.fabricmc:fabric-loader:${target.loader}")
     add(scope, "net.fabricmc.fabric-api:fabric-api:${target.fabric}")
-    if (providers.gradleProperty('distributionSmoke').isPresent()) {
+    if (usePackagedRun) {
         add('modCompileOnly', files(bbsHostJar))
-        def host = providers.gradleProperty('smokeHost').getOrElse('cml')
-        def hostSpec = host == 'cml' ? null : new groovy.json.JsonSlurper().parse(file("gradle/${host}-hosts.json")).targets[minecraft_version]
-        add('modRuntimeOnly', files(host != 'cml' ? file("build/${host}-compat/${minecraft_version}/${hostSpec.filename}") : bbsHostJar))
+        add('modRuntimeOnly', files(runHostJar))
         add('modRuntimeOnly', files("build/libs/${base.archivesName.get()}-${project.version}.jar"))
     } else {
         add(scope, files(bbsHostJar))
@@ -98,3 +110,4 @@ tasks.named('build') { dependsOn 'collectReleaseJar' }
 if (providers.gradleProperty('portSmoke').isPresent()) apply from: 'gradle/smoke.gradle'
 
 apply from: 'gradle/host-compat.gradle'
+apply from: 'gradle/run-hosts.gradle'

@@ -34,7 +34,11 @@ public final class Bbs2MixinPlugin implements IMixinConfigPlugin
     @Override
     public List<String> getMixins()
     {
-        return null;
+        /* Register BBS 2 mixins dynamically so dev CML runs (where bbs2 compat classes are not on the classpath)
+         * never attempt to load them before shouldApplyMixin runs. */
+        return HostLanguageAdapter.isBbs2()
+            ? List.of("BbsClientMixin", "FormCategoriesMixin", "FilmShutdownMixin")
+            : List.of();
     }
 
     @Override
