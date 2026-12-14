@@ -38,6 +38,18 @@ public class AAAParticleForm extends Form
     /* Legacy uniform multiplier; new forms should use CML's transform scale. */
     public final ValueFloat particleScale = new ValueFloat("particleScale", 1F);
 
+    /* Effekseer dynamic inputs (indices 0-3) */
+    public final ValueFloat dynamicInput0 = new ValueFloat("dynamicInput0", 0F);
+    public final ValueFloat dynamicInput1 = new ValueFloat("dynamicInput1", 0F);
+    public final ValueFloat dynamicInput2 = new ValueFloat("dynamicInput2", 0F);
+    public final ValueFloat dynamicInput3 = new ValueFloat("dynamicInput3", 0F);
+
+    /* Effekseer triggers (indices 0-3), fired on rising edge */
+    public final ValueBoolean trigger0 = new ValueBoolean("trigger0", false);
+    public final ValueBoolean trigger1 = new ValueBoolean("trigger1", false);
+    public final ValueBoolean trigger2 = new ValueBoolean("trigger2", false);
+    public final ValueBoolean trigger3 = new ValueBoolean("trigger3", false);
+
     /* Sorting layer - higher values render on top */
     public final ValueInt sortingLayer = new ValueInt("sortingLayer", 0);
 
@@ -67,8 +79,40 @@ public class AAAParticleForm extends Form
         this.add(this.duration);
         this.add(this.speed);
         this.add(this.particleScale);
+        this.add(this.dynamicInput0);
+        this.add(this.dynamicInput1);
+        this.add(this.dynamicInput2);
+        this.add(this.dynamicInput3);
+        this.add(this.trigger0);
+        this.add(this.trigger1);
+        this.add(this.trigger2);
+        this.add(this.trigger3);
         this.add(this.sortingLayer);
         this.add(this.worldSpace);
+    }
+
+    public float getDynamicInput(int index)
+    {
+        return switch (index)
+        {
+            case 0 -> this.dynamicInput0.get();
+            case 1 -> this.dynamicInput1.get();
+            case 2 -> this.dynamicInput2.get();
+            case 3 -> this.dynamicInput3.get();
+            default -> 0F;
+        };
+    }
+
+    public boolean getTrigger(int index)
+    {
+        return switch (index)
+        {
+            case 0 -> this.trigger0.get();
+            case 1 -> this.trigger1.get();
+            case 2 -> this.trigger2.get();
+            case 3 -> this.trigger3.get();
+            default -> false;
+        };
     }
 
     @Override

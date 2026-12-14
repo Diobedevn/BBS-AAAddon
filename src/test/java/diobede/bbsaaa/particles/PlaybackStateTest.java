@@ -104,4 +104,40 @@ class PlaybackStateTest
         state.observeTick(0, true);
         assertTrue(state.consumeRestart());
     }
+
+    @Test
+    void triggersFireOnRisingEdgeAndDoNotRearmWhileHeld()
+    {
+        PlaybackState state = new PlaybackState();
+        state.observeTrigger(0, false);
+        assertFalse(state.consumeTrigger(0));
+
+        state.observeTrigger(0, true);
+        assertTrue(state.consumeTrigger(0));
+        assertFalse(state.consumeTrigger(0));
+
+        state.observeTrigger(0, true);
+        assertFalse(state.consumeTrigger(0));
+
+        state.observeTrigger(0, false);
+        state.observeTrigger(0, true);
+        assertTrue(state.consumeTrigger(0));
+    }
+
+    @Test
+    void previewTriggerRequestDoesNotRearmHeldKeyframeAndResetClearsState()
+    {
+        PlaybackState state = new PlaybackState();
+        state.observeTrigger(2, true);
+        assertTrue(state.consumeTrigger(2));
+
+        state.requestTrigger(2);
+        assertTrue(state.consumeTrigger(2));
+        state.observeTrigger(2, true);
+        assertFalse(state.consumeTrigger(2));
+
+        state.reset();
+        state.observeTrigger(2, true);
+        assertTrue(state.consumeTrigger(2));
+    }
 }

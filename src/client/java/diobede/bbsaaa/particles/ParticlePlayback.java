@@ -29,9 +29,22 @@ public final class ParticlePlayback
         this.state.observeTick(tick, restart);
     }
 
+    public void observeTriggers(AAAParticleForm form)
+    {
+        for (int i = 0; i < PlaybackState.TRIGGER_COUNT; i++)
+        {
+            this.state.observeTrigger(i, form.getTrigger(i));
+        }
+    }
+
     public void requestRestart()
     {
         this.state.requestRestart();
+    }
+
+    public void requestTrigger(int index)
+    {
+        this.state.requestTrigger(index);
     }
 
     public ParticleEmitter update(AAAParticleForm form, Identifier id, boolean preview,
@@ -92,6 +105,17 @@ public final class ParticlePlayback
         }
 
         this.emitter.setVisibility(form.visible.get());
+
+        for (int i = 0; i < PlaybackState.TRIGGER_COUNT; i++)
+        {
+            this.emitter.setDynamicInput(i, form.getDynamicInput(i));
+
+            if (this.state.consumeTrigger(i))
+            {
+                this.emitter.sendTrigger(i);
+            }
+        }
+
         float speed = form.speed.get();
         float progress = this.state.advance(System.nanoTime(), speed, paused);
 

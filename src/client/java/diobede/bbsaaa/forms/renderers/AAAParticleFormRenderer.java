@@ -55,6 +55,11 @@ public class AAAParticleFormRenderer extends FormRenderer<AAAParticleForm> imple
         this.playback.requestRestart();
     }
 
+    public void sendTrigger(int index)
+    {
+        this.playback.requestTrigger(index);
+    }
+
     /** Do not call exists(): AAA's before-hand and tail checks must agree even
      * when an emitter finishes during the draw between those two checks. */
     public static boolean hasWorldEmitters()
@@ -147,6 +152,7 @@ public class AAAParticleFormRenderer extends FormRenderer<AAAParticleForm> imple
         this.entity = context.entity;
         this.allowsUnboundEntity = isPreview || context.type == FormRenderType.MODEL_BLOCK;
         this.playback.tick(context.entity.getAge(), this.form.restart.get());
+        this.playback.observeTriggers(this.form);
         ParticleEmitter emitter = this.playback.update(this.form, ParticleEffectIds.fromLink(this.form.effect.get()),
             isPreview, FilmPlaybackTracker.isPaused(context.entity), NativeParticlePlatform.paused());
 
@@ -206,6 +212,7 @@ public class AAAParticleFormRenderer extends FormRenderer<AAAParticleForm> imple
         if (entity != null)
         {
             this.playback.tick(entity.getAge(), this.form.restart.get());
+            this.playback.observeTriggers(this.form);
         }
     }
 

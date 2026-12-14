@@ -31,5 +31,18 @@
     "bbsaaa.track.speed": "Velocidad",
     "bbsaaa.track.particleScale": "Escala adicional (heredada)",
     "bbsaaa.track.sortingLayer": "Capa de renderizado",
-    "bbsaaa.track.worldSpace": "Espacio del mundo"
+    "bbsaaa.track.worldSpace": "Espacio del mundo",
+    "bbsaaa.ui.forms.categories.aaa_dynamic": "Entradas dinámicas AAA",
+    "bbsaaa.ui.forms.categories.aaa_triggers": "Disparadores AAA",
+    "bbsaaa.ui.forms.editors.aaa_particle.dynamic_inputs": "Entradas dinámicas",
+    "bbsaaa.ui.forms.editors.aaa_particle.triggers": "Disparadores",
+    "bbsaaa.ui.forms.editors.aaa_particle.triggers.tooltip": "Envía un disparador de Effekseer a la vista previa. No modifica los keyframes guardados.",
+    "bbsaaa.track.dynamicInput0": "Entrada dinámica 0",
+    "bbsaaa.track.dynamicInput1": "Entrada dinámica 1",
+    "bbsaaa.track.dynamicInput2": "Entrada dinámica 2",
+    "bbsaaa.track.dynamicInput3": "Entrada dinámica 3",
+    "bbsaaa.track.trigger0": "Disparador 0",
+    "bbsaaa.track.trigger1": "Disparador 1",
+    "bbsaaa.track.trigger2": "Disparador 2",
+    "bbsaaa.track.trigger3": "Disparador 3"
 }

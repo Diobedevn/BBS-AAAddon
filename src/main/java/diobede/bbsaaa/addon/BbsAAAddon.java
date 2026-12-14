@@ -11,10 +11,12 @@ import mchorse.bbs_mod.resources.Link;
 
 public class BbsAAAddon implements BBSAddonMod
 {
+    /* CML 3.0-beta-12 renumbered BBSApi.VERSION back to 1 (it was 2 up to beta-11); asking for 2 makes AddonLoader
+     * reject this addon on beta-12. 1 is accepted by every CML host. */
     @Override
     public int requiredApiVersion()
     {
-        return 2;
+        return 1;
     }
 
     @Subscribe

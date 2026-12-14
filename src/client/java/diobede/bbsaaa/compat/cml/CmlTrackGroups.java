@@ -21,7 +21,15 @@ public final class CmlTrackGroups
         new Entry("loop", "bbsaaa.track.loop", "particle", "bbsaaa.ui.forms.categories.aaa_particles", 1),
         new Entry("speed", "bbsaaa.track.speed", "particle", "bbsaaa.ui.forms.categories.aaa_particles", 2),
         new Entry("restart", "bbsaaa.track.restart", "particle", "bbsaaa.ui.forms.categories.aaa_particles", 3),
-        new Entry("particleScale", "bbsaaa.track.particleScale", "particle", "bbsaaa.ui.forms.categories.aaa_particles", 4));
+        new Entry("particleScale", "bbsaaa.track.particleScale", "particle", "bbsaaa.ui.forms.categories.aaa_particles", 4),
+        new Entry("dynamicInput0", "bbsaaa.track.dynamicInput0", "dynamic", "bbsaaa.ui.forms.categories.aaa_dynamic", 0),
+        new Entry("dynamicInput1", "bbsaaa.track.dynamicInput1", "dynamic", "bbsaaa.ui.forms.categories.aaa_dynamic", 1),
+        new Entry("dynamicInput2", "bbsaaa.track.dynamicInput2", "dynamic", "bbsaaa.ui.forms.categories.aaa_dynamic", 2),
+        new Entry("dynamicInput3", "bbsaaa.track.dynamicInput3", "dynamic", "bbsaaa.ui.forms.categories.aaa_dynamic", 3),
+        new Entry("trigger0", "bbsaaa.track.trigger0", "triggers", "bbsaaa.ui.forms.categories.aaa_triggers", 0),
+        new Entry("trigger1", "bbsaaa.track.trigger1", "triggers", "bbsaaa.ui.forms.categories.aaa_triggers", 1),
+        new Entry("trigger2", "bbsaaa.track.trigger2", "triggers", "bbsaaa.ui.forms.categories.aaa_triggers", 2),
+        new Entry("trigger3", "bbsaaa.track.trigger3", "triggers", "bbsaaa.ui.forms.categories.aaa_triggers", 3));
 
     public static TrackPresentation presentation(UIKeyframeSheet sheet)
     {
@@ -37,7 +45,8 @@ public final class CmlTrackGroups
         }
         String label = entry.label();
 
-        float ratio = entry.order() / 4F;
+        float denom = "particle".equals(entry.group()) ? 4F : 3F;
+        float ratio = entry.order() / denom;
         int red = (int) (0xD0 * (1F - ratio));
         int green = (int) (0xEF * ratio);
         int blue = (int) (0x93 + ratio * (0x77 - 0x93));

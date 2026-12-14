@@ -19,7 +19,11 @@ import diobede.bbsaaa.ui.forms.editors.forms.UIAAAParticleForm;
 /** Shared registration and effect lifecycle; host entrypoints supply only host events. */
 public abstract class ParticleClientRegistration implements BBSAddonMod
 {
-    protected static final String[] TRACKS = {"paused", "loop", "speed", "restart", "particleScale"};
+    protected static final String[] TRACKS = {
+        "paused", "loop", "speed", "restart", "particleScale",
+        "dynamicInput0", "dynamicInput1", "dynamicInput2", "dynamicInput3",
+        "trigger0", "trigger1", "trigger2", "trigger3"
+    };
 
     private final ParticleClientLifecycle lifecycle = new ParticleClientLifecycle();
 

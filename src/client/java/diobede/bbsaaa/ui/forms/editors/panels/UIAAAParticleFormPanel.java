@@ -43,6 +43,11 @@ public class UIAAAParticleFormPanel extends UIFormPanel<AAAParticleForm>
     public UIButton restartPreview;
     public UIToggle loop;
     public UITrackpad speed;
+    public UITrackpad dynamicInput0;
+    public UITrackpad dynamicInput1;
+    public UITrackpad dynamicInput2;
+    public UITrackpad dynamicInput3;
+    public UIButton[] triggerButtons;
     public UITrackpad particleScale;
     private final UIElement legacyScaleControls;
 
@@ -79,6 +84,30 @@ public class UIAAAParticleFormPanel extends UIFormPanel<AAAParticleForm>
         this.speed.limit(0.01D, 10D);
         this.speed.tooltip(L10n.lang("bbsaaa.ui.forms.editors.aaa_particle.speed.tooltip"));
 
+        this.dynamicInput0 = new UITrackpad((v) -> this.form.dynamicInput0.set(v.floatValue()));
+        this.dynamicInput0.tooltip(L10n.lang("bbsaaa.track.dynamicInput0"));
+        this.dynamicInput1 = new UITrackpad((v) -> this.form.dynamicInput1.set(v.floatValue()));
+        this.dynamicInput1.tooltip(L10n.lang("bbsaaa.track.dynamicInput1"));
+        this.dynamicInput2 = new UITrackpad((v) -> this.form.dynamicInput2.set(v.floatValue()));
+        this.dynamicInput2.tooltip(L10n.lang("bbsaaa.track.dynamicInput2"));
+        this.dynamicInput3 = new UITrackpad((v) -> this.form.dynamicInput3.set(v.floatValue()));
+        this.dynamicInput3.tooltip(L10n.lang("bbsaaa.track.dynamicInput3"));
+
+        this.triggerButtons = new UIButton[4];
+        for (int i = 0; i < 4; i++)
+        {
+            final int index = i;
+            UIButton button = new UIButton(IKey.constant("T" + i), (b) ->
+            {
+                if (this.form != null && FormUtilsClient.getRenderer(this.form) instanceof AAAParticleFormRenderer renderer)
+                {
+                    renderer.sendTrigger(index);
+                }
+            });
+            button.tooltip(L10n.lang("bbsaaa.ui.forms.editors.aaa_particle.triggers.tooltip"));
+            this.triggerButtons[i] = button;
+        }
+
         this.particleScale = new UITrackpad((v) -> this.form.particleScale.set(v.floatValue()));
         this.particleScale.limit(0.01D, 100D);
         this.particleScale.tooltip(L10n.lang("bbsaaa.ui.forms.editors.aaa_particle.legacy_scale.tooltip"));
@@ -90,6 +119,11 @@ public class UIAAAParticleFormPanel extends UIFormPanel<AAAParticleForm>
         this.options.add(this.pickPreview);
         this.options.add(this.paused, this.loop, this.restartPreview);
         this.options.add(UI.label(L10n.lang("bbsaaa.ui.forms.editors.aaa_particle.speed")), this.speed);
+        this.options.add(UI.label(L10n.lang("bbsaaa.ui.forms.editors.aaa_particle.dynamic_inputs")),
+            UI.row(this.dynamicInput0, this.dynamicInput1),
+            UI.row(this.dynamicInput2, this.dynamicInput3));
+        this.options.add(UI.label(L10n.lang("bbsaaa.ui.forms.editors.aaa_particle.triggers")),
+            UI.row(this.triggerButtons[0], this.triggerButtons[1], this.triggerButtons[2], this.triggerButtons[3]));
     }
 
     private void openPicker()
@@ -200,6 +234,10 @@ public class UIAAAParticleFormPanel extends UIFormPanel<AAAParticleForm>
         this.paused.setValue(form.paused.get());
         this.loop.setValue(form.loop.get());
         this.speed.setValue(form.speed.get());
+        this.dynamicInput0.setValue(form.dynamicInput0.get());
+        this.dynamicInput1.setValue(form.dynamicInput1.get());
+        this.dynamicInput2.setValue(form.dynamicInput2.get());
+        this.dynamicInput3.setValue(form.dynamicInput3.get());
         this.particleScale.setValue(form.particleScale.get());
         this.legacyScaleControls.removeFromParent();
         if (Float.compare(form.particleScale.get(), 1F) != 0)

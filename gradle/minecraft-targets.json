@@ -29,7 +29,7 @@
     },
     "26.1.2": {
         "java": 25,
-        "cml": "26.1",
+        "cml": "26.1.2",
         "namespace": "official",
         "adapter": "mc26",
         "loader": "0.19.5",

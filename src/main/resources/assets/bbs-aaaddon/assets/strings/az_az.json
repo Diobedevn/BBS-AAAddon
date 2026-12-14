@@ -31,5 +31,18 @@
     "bbsaaa.track.speed": "Sürət",
     "bbsaaa.track.particleScale": "Əlavə miqyas (köhnə)",
     "bbsaaa.track.sortingLayer": "Sıralama qatı",
-    "bbsaaa.track.worldSpace": "Dünya fəzası"
+    "bbsaaa.track.worldSpace": "Dünya fəzası",
+    "bbsaaa.ui.forms.categories.aaa_dynamic": "AAA Dynamic Inputs",
+    "bbsaaa.ui.forms.categories.aaa_triggers": "AAA Triggers",
+    "bbsaaa.ui.forms.editors.aaa_particle.dynamic_inputs": "Dynamic Inputs",
+    "bbsaaa.ui.forms.editors.aaa_particle.triggers": "Triggers",
+    "bbsaaa.ui.forms.editors.aaa_particle.triggers.tooltip": "Send an Effekseer trigger to the preview. Does not change saved trigger keyframes.",
+    "bbsaaa.track.dynamicInput0": "Dynamic Input 0",
+    "bbsaaa.track.dynamicInput1": "Dynamic Input 1",
+    "bbsaaa.track.dynamicInput2": "Dynamic Input 2",
+    "bbsaaa.track.dynamicInput3": "Dynamic Input 3",
+    "bbsaaa.track.trigger0": "Trigger 0",
+    "bbsaaa.track.trigger1": "Trigger 1",
+    "bbsaaa.track.trigger2": "Trigger 2",
+    "bbsaaa.track.trigger3": "Trigger 3"
 }
