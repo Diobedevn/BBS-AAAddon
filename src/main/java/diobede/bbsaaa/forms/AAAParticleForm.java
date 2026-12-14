@@ -122,14 +122,14 @@ public class AAAParticleForm extends Form
 
         if (effectLink == null)
         {
-            return "none";
+            return "bbs:aaa";
         }
 
         String path = effectLink.path;
 
         if (path == null || path.isEmpty())
         {
-            return "none";
+            return "bbs:aaa";
         }
 
         /* Extract just the filename without extension */
